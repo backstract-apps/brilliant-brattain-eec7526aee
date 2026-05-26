@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brilliant-brattain-eec7526aee-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-22aaa2-coll-594f138c26a04ef086caeb88861e8f07/ # e.g. /infallible-naveen-... brilliant-brattain-eec7526aee/
+  scaleTargetRef:
+    name: brilliant-brattain-eec7526aee-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brilliant-brattain-eec7526aee-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
